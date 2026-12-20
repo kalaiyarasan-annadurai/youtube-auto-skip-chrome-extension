@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube Auto Skip</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="" class="logo" width="24" height="24" />
+          <div>
+            <h1>YouTube Auto Skip</h1>
+            <p class="subtitle" id="statusText">Active on YouTube</p>
+          </div>
+        </div>
+        <label class="switch switch-lg" title="Enable or disable extension">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="stats-card" aria-label="Skip statistics">
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-value" id="statAds">0</span>
+            <span class="stat-label">Ads</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statSegments">0</span>
+            <span class="stat-label">Segments</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value stat-accent" id="statTime">0s</span>
+            <span class="stat-label">Saved</span>
+          </div>
+        </div>
+        <button type="button" class="reset-btn" id="resetStats" title="Reset counters">Reset</button>
+      </section>
+
+      <section class="channel-card hidden" id="channelCard">
+        <div class="channel-meta">
+          <span class="channel-caption">Current channel</span>
+          <span class="channel-name" id="channelName">—</span>
+        </div>
+        <button type="button" class="chip-btn" id="channelToggleBtn">Pause here</button>
+      </section>
+
+      <div class="controls" id="controls">
+        <section class="group">
+          <h2 class="group-title">Ads</h2>
+          <label class="row">
+            <span>Auto-skip ads</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="skipAds" id="skipAds" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <div class="sub-rows" id="adSubRows">
+            <label class="row row-sub">
+              <span>Mute during ads</span>
+              <span class="switch">
+                <input type="checkbox" data-setting="muteAds" />
+                <span class="slider"></span>
+              </span>
+            </label>
+            <label class="row row-sub">
+              <span>Speed up unskippable ads</span>
+              <span class="switch">
+                <input type="checkbox" data-setting="speedUpAds" />
+                <span class="slider"></span>
+              </span>
+            </label>
+            <label class="row row-sub">
+              <span>Close overlay banners</span>
+              <span class="switch">
+                <input type="checkbox" data-setting="closeOverlayAds" />
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 class="group-title">SponsorBlock Segments</h2>
+          <label class="row">
+            <span>Sponsors</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="skipSponsors" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="row">
+            <span>Self-promotion</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="skipSelfPromo" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="row">
+            <span>Intros</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="skipIntro" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="row">
+            <span>Outros / Endcards</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="skipOutro" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="row">
+            <span>Interaction reminders</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="skipInteraction" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="group">
+          <h2 class="group-title">Playback &amp; UI</h2>
+          <label class="row">
+            <span>Auto-advance Shorts</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="autoAdvanceShorts" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="row">
+            <span>Show skip toast with Undo</span>
+            <span class="switch">
+              <input type="checkbox" data-setting="showToast" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="group hidden" id="allowlistSection">
+          <h2 class="group-title">Paused Channels</h2>
+          <div class="allowlist-chips" id="allowlistChips"></div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span id="segmentBadge"></span>
+        <span>Personal v1.0</span>
+      </footer>
+    </div>
+
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
